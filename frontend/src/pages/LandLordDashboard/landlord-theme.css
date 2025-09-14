@@ -1,0 +1,59 @@
+/* Shared Landlord Theme (light modern) */
+.landlord-dashboard {
+  --color-bg-gradient: linear-gradient(140deg,#f5f7fa,#edf1f5 55%,#e2e8f0);
+  --color-surface: #ffffff;
+  --color-surface-alt: #f9fafb;
+  --color-surface-subtle: #f1f5f9;
+  --color-border: rgba(0,0,0,0.10);
+  --color-border-strong: rgba(0,0,0,0.18);
+  --color-border-accent: #2563eb;
+  --color-text-primary: #111827;
+  --color-text-secondary: #374151;
+  --color-text-muted: #6b7280;
+  --color-focus-ring: #2563eb;
+  --color-danger: #dc2626;
+  --color-warning: #d97706;
+  --color-success: #059669;
+  --elevation-sm: 0 1px 2px rgba(0,0,0,0.08),0 1px 3px rgba(0,0,0,0.06);
+  --elevation-md: 0 4px 10px -2px rgba(0,0,0,0.08),0 2px 4px -2px rgba(0,0,0,0.06);
+  --elevation-lg: 0 8px 24px -6px rgba(0,0,0,0.15),0 4px 12px -4px rgba(0,0,0,0.08);
+  --radius-card: 18px;
+  --radius-field: 10px;
+  --transition-base: .25s cubic-bezier(.4,.2,.2,1);
+  color-scheme: light;
+}
+
+.landlord-dashboard.dashboard-container { display:flex; min-height:100vh; background:var(--color-bg-gradient); color:var(--color-text-primary); }
+.landlord-main { padding:2rem; flex:1; overflow-y:auto; position:relative; }
+.landlord-main:before { content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(circle at 18% 22%,rgba(99,132,255,0.16),transparent 55%),radial-gradient(circle at 82% 70%,rgba(16,185,129,0.12),transparent 60%); mix-blend-mode:multiply; opacity:.4; }
+
+.ll-card { position:relative; background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-card); box-shadow:var(--elevation-md); padding:1.25rem 1.4rem 1.6rem; transition:box-shadow var(--transition-base), transform var(--transition-base), background .3s; }
+.ll-card:hover { box-shadow:var(--elevation-lg); transform:translateY(-2px); }
+
+.ll-field { width:100%; background:#fff; border:1px solid #d1d5db; border-radius:var(--radius-field); padding:.75rem .9rem; font-size:.92rem; font-family:inherit; color:var(--color-text-primary); transition:border-color var(--transition-base), box-shadow var(--transition-base); }
+.ll-field:focus { outline:none; border-color:var(--color-border-accent); box-shadow:0 0 0 3px rgba(37,99,235,0.25); }
+.ll-field[disabled] { opacity:.55; cursor:not-allowed; }
+
+.ll-btn { --btn-bg:linear-gradient(135deg,#f3f4f6,#e5e7eb); --btn-border:#d1d5db; display:inline-flex; align-items:center; justify-content:center; gap:.5rem; min-height:42px; padding:.55rem 1.15rem .6rem; border-radius:12px; border:1px solid var(--btn-border); background:var(--btn-bg); color:#1f2937; font-weight:600; font-size:.72rem; letter-spacing:.5px; text-transform:uppercase; cursor:pointer; transition:background var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base); box-shadow:0 1px 3px rgba(0,0,0,.12); }
+.ll-btn.primary { --btn-bg:linear-gradient(135deg,#2563eb,#1d4ed8); color:#fff; }
+.ll-btn.danger { --btn-bg:linear-gradient(135deg,#dc2626,#b91c1c); color:#fff; }
+.ll-btn.warn { --btn-bg:linear-gradient(135deg,#f59e0b,#d97706); color:#fff; }
+.ll-btn.outline { background:#fff; border-color:#2563eb; color:#2563eb; }
+.ll-btn.outline:hover { background:#f0f7ff; }
+.ll-btn:focus-visible { outline:2px solid var(--color-focus-ring); outline-offset:2px; }
+.ll-btn:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 4px 12px -3px rgba(0,0,0,.25); }
+.ll-btn:active:not(:disabled) { transform:translateY(0); }
+.ll-btn:disabled { opacity:.55; cursor:not-allowed; }
+
+.ll-grid { display:grid; gap:1.6rem; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); }
+.ll-stack { display:flex; flex-direction:column; }
+.ll-gap-sm { gap:.75rem; }
+.ll-gap-md { gap:1.25rem; }
+
+.landlord-main::-webkit-scrollbar { width:10px; }
+.landlord-main::-webkit-scrollbar-track { background:rgba(0,0,0,0.06); }
+.landlord-main::-webkit-scrollbar-thumb { background:linear-gradient(180deg,#9ca3af,#6b7280); border-radius:6px; }
+.landlord-main::-webkit-scrollbar-thumb:hover { background:linear-gradient(180deg,#6b7280,#4b5563); }
+
+@media (max-width:900px){ .ll-grid { grid-template-columns:1fr; } }
+@media (max-width:640px){ .landlord-main { padding:1.1rem; } .ll-card { padding:1.1rem 1rem 1.3rem; } }
